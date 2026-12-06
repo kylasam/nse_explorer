@@ -62,4 +62,14 @@ select
        from 
             {{ ref("stg_investments_velusamy_shakti_chit") }}
             where amount >0 
+        GROUP BY 1
+UNION ALL
+select 
+      'maruthu_anna' as chitters,
+      sum(amount) as total_chit_amt,
+      min(month_start_date) as chit_start_dt,
+      max(month_start_date) as chit_end_dt
+       from 
+            {{ ref("stg_investments_maruthu_anna_chit") }}
+            where amount >0 
         GROUP BY 1 ) where chit_end_dt >= CURRENT_DATE()

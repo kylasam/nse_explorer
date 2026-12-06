@@ -153,3 +153,10 @@ select
    amount as expense_amt,
    'pnbmetlife' as expense_type
 FROM {{ ref("stg_investments_pnbmetlife") }}
+UNION ALL
+select
+   5 as investment_code,
+   month_start_date,
+   amount as expense_amt,
+   'Maruthu Anna chit' as expense_type
+FROM {{ ref("stg_investments_maruthu_anna_chit") }}
