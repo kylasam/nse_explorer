@@ -67,10 +67,12 @@ UNION ALL
 select 
        11 as investment_code,
        md.month_start_date,
-       CASE WHEN md.month_start_date >= '2019-02-01' and md.month_start_date <= '2019-06-01'
+       CASE WHEN md.month_start_date >= '2019-02-01' and md.month_start_date < '2019-06-01'
                 THEN 2000 
-            WHEN md.month_start_date >= '2019-06-01' 
+            WHEN md.month_start_date >= '2019-06-01' and md.month_start_date < '2026-01-01'
                 THEN 4000
+            WHEN md.month_start_date >= '2026-01-01'
+                THEN 15000
             ELSE 0
         End as
             expense_amt,
@@ -151,12 +153,68 @@ select
        12 as investment_code,
        md.month_start_date,
        CASE WHEN md.month_start_date >= '2023-07-01'
-            THEN 15000
+            THEN 12000
             ELSE 0
         End as
             expense_amt,
-       'Gobi Home Expenses' as expense_type
+       'Appa & Amma (Gobi Home Expenses)' as expense_type
 from {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+UNION ALL
+SELECT
+       101 AS investment_code,
+       md.month_start_date,
+       CASE WHEN md.month_start_date >= '2026-01-01' THEN 152775 ELSE 0 END AS expense_amt,
+       'Forckenbeckstraße 64 Rent (€1,500/mo)' AS expense_type
+FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+UNION ALL
+SELECT
+       101 AS investment_code,
+       md.month_start_date,
+       CASE WHEN md.month_start_date >= '2026-01-01' THEN 6111 ELSE 0 END AS expense_amt,
+       'Forckenbeckstraße 64 Power / Electricity (€60/mo)' AS expense_type
+FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+UNION ALL
+SELECT
+       101 AS investment_code,
+       md.month_start_date,
+       CASE WHEN md.month_start_date >= '2026-01-01' THEN 5093 ELSE 0 END AS expense_amt,
+       'Forckenbeckstraße 64 Internet Fees (€50/mo)' AS expense_type
+FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+UNION ALL
+SELECT
+       102 AS investment_code,
+       md.month_start_date,
+       CASE WHEN md.month_start_date >= '2026-01-01' THEN 9167 ELSE 0 END AS expense_amt,
+       'Lichtenrader Damm 80 Power — Vattenfall (€90/mo)' AS expense_type
+FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+UNION ALL
+SELECT
+       102 AS investment_code,
+       md.month_start_date,
+       CASE WHEN md.month_start_date >= '2026-01-01' THEN 5093 ELSE 0 END AS expense_amt,
+       'Lichtenrader Damm 80 Internet — Vodafone (€50/mo)' AS expense_type
+FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+UNION ALL
+SELECT
+       102 AS investment_code,
+       md.month_start_date,
+       CASE WHEN md.month_start_date >= '2026-01-01' THEN 4074 ELSE 0 END AS expense_amt,
+       'Lichtenrader Damm 80 Building Insurance — Allianz (€40/mo)' AS expense_type
+FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+UNION ALL
+SELECT
+       102 AS investment_code,
+       md.month_start_date,
+       CASE WHEN md.month_start_date >= '2026-01-01' THEN 3344 ELSE 0 END AS expense_amt,
+       'Lichtenrader Damm 80 Grundsteuer Property Tax (€32.83/mo)' AS expense_type
+FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+UNION ALL
+SELECT
+       102 AS investment_code,
+       md.month_start_date,
+       CASE WHEN md.month_start_date >= '2026-01-01' THEN 1870 ELSE 0 END AS expense_amt,
+       'Lichtenrader Damm 80 GEZ Rundfunkbeitrag (€18.36/mo)' AS expense_type
+FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
 UNION ALL
 select
    6 as investment_code,
