@@ -1,6 +1,8 @@
-investment_code,property_type,area_in_cents,district,town,latitude,longitude
-8,commercial(site),37,Trippur,Udumalpet,10.600846,77.212716
-8,Agriculture land,100.009,Erode,Gobichettipalayam,11.45496,77.4422
-8,commercial(site),3.98,Erode,Gobichettipalayam,11.3434343,77.35353
-8,commercial(plot),2.87,Erode,Polavakkalipalayam,11.450453,77.481073
-10,House,2.37,Berlin,Tempelhof-Schöneberg,52.406322, 13.405404
+investment_code,property_type,property_name,area_in_cents,district,town,latitude,longitude,purchase_price_inr,monthly_emi_inr,monthly_rent_inr,currency,original_price,original_emi,original_rent
+8,commercial(site),Udumalpet Commercial Site (37 Cents),37,Trippur,Udumalpet,10.600846,77.212716,18500000,0,0,INR,18500000,0,0
+8,commercial(site),Gobichettipalayam Commercial Site (3.98 Cents),3.98,Erode,Gobichettipalayam,11.3434343,77.35353,6000000,0,0,INR,6000000,0,0
+8,commercial(plot),Polavakkalipalayam Commercial Plot (2.87 Cents),2.87,Erode,Polavakkalipalayam,11.450453,77.481073,8500000,34000,0,INR,8500000,34000,0
+10,House,Tempelhof-Schöneberg House (Lichtenrader Damm),2.37,Berlin,Tempelhof-Schöneberg,52.406322,13.405404,36156750,193515,203700,EUR,355000,1900,2000
+8,Agriculture land,Vayal (Near Nathambalathukaraar Vayal - 1 Acre),100,Erode,Gobichettipalayam,11.45496,77.4422,4500000,0,4000,INR,4500000,0,4000
+8,Agriculture land,Nathambalathukaraar Vayal (2 Acres),200,Erode,Gobichettipalayam,11.4555,77.4430,6000000,0,6000,INR,6000000,0,6000
+8,Agriculture land,Coconut Farm (1 Acre),100,Erode,Gobichettipalayam,11.4535,77.4410,6000000,0,4167,INR,6000000,0,4167

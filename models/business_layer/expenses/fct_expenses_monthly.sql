@@ -35,9 +35,34 @@ UNION ALL
 SELECT
        100 AS investment_code,
        md.month_start_date,
-       40000 AS expense_amt,
-       'IDBI Loan' AS expense_type
+       34000 AS expense_amt,
+       'IDBI Loan (Polavakkalipalayam Plot)' AS expense_type
 FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+UNION ALL
+SELECT
+       100 AS investment_code,
+       md.month_start_date,
+       CASE WHEN md.month_start_date BETWEEN '2026-04-01' AND '2030-03-01' THEN 38805 ELSE 0 END AS expense_amt,
+       'N26 Loan (€381/mo)' AS expense_type
+FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+UNION ALL
+SELECT
+       100 AS investment_code,
+       md.month_start_date,
+       CASE WHEN md.month_start_date >= '2026-01-01' THEN 193515 ELSE 0 END AS expense_amt,
+       'Berlin House Loan & Hausgeld (€1,900/mo)' AS expense_type
+FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+UNION ALL
+SELECT
+       100 AS investment_code,
+       md.month_start_date,
+       CASE WHEN sc.loan_date IS NOT NULL THEN 1500000 ELSE 0 END AS expense_amt,
+       'IDBI Gold Loan (15 Lakhs - 11M Renewal)' AS expense_type
+FROM {{ source("MONTHLY_EXPENSES_SOURCE", "dates_mnthly") }} md
+LEFT JOIN (
+  SELECT dates AS loan_date
+  FROM UNNEST(GENERATE_DATE_ARRAY('2026-04-01', '2031-08-01', INTERVAL 11 MONTH)) AS dates
+) sc ON md.month_start_date = sc.loan_date
 UNION ALL
 select 
        11 as investment_code,
@@ -160,3 +185,10 @@ select
    amount as expense_amt,
    'Maruthu Anna chit' as expense_type
 FROM {{ ref("stg_investments_maruthu_anna_chit") }}
+UNION ALL
+select
+   5 as investment_code,
+   month_start_date,
+   amount as expense_amt,
+   'Manju Akka chit' as expense_type
+FROM {{ ref("stg_investments_manju_akka_chit") }}
